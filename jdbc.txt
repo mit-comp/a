@@ -1,0 +1,52 @@
+import java.sql.*;
+
+class StudentDemo
+{
+    public static void main(String args[])
+    {
+        try
+        {
+            // Load Driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Create Connection
+            Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/studentdb",
+                "root",
+                "root123"
+            );
+
+            // Create Statement
+            Statement st = con.createStatement();
+
+            // Insert Record
+            st.executeUpdate(
+                "insert into student values(1,'Rahul','Pune')"
+            );
+
+            System.out.println("Record Inserted");
+
+            // Display Records
+            ResultSet rs = st.executeQuery(
+                "select * from student"
+            );
+
+            while(rs.next())
+            {
+                System.out.println(
+                    rs.getInt(1) + " " +
+                    rs.getString(2) + " " +
+                    rs.getString(3)
+                );
+            }
+
+            // Close Connection
+            con.close();
+        }
+
+        catch(Exception e)
+        {
+            System.out.println(e);
+        }
+    }
+}
